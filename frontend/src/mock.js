@@ -182,6 +182,7 @@ export const propertyData = {
       `${p}/images/kitchen/kitchen-1.jpg`,
       `${p}/images/kitchen/kitchen-2.jpg`,
       `${p}/images/kitchen/kitchen-3.jpg`,
+      `${p}/images/kitchen/kitchen-4.jpg`,
     ],
 
     livingRoom: [
