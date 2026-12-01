@@ -5,23 +5,20 @@ import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { propertyData } from '../mock';
 
-// Gallery entries may be a plain URL string or { src, caption }
-const toImage = (img) => (typeof img === 'string' ? { src: img, caption: '' } : img);
-
 const PhotoGallery = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [activeTab, setActiveTab] = useState('outside');
 
   const galleries = {
-    outside: { title: 'Outside Views', images: propertyData.images.outsideViews.map(toImage) },
-    living: { title: 'Living Areas', images: propertyData.images.livingRoom.map(toImage) },
-    kitchen: { title: 'Kitchen & Dining', images: propertyData.images.kitchen.map(toImage) },
-    bedrooms: { title: 'Master Bedroom', images: propertyData.images.bedrooms.map(toImage) },
-    guest: { title: 'Guest Bedroom', images: propertyData.images.guestBedroom.map(toImage) }
+    outside: { title: 'Outside Views', images: propertyData.images.outsideViews },
+    living: { title: 'Living Areas', images: propertyData.images.livingRoom },
+    kitchen: { title: 'Kitchen & Dining', images: propertyData.images.kitchen },
+    bedrooms: { title: 'Master Bedroom', images: propertyData.images.bedrooms },
+    guest: { title: 'Guest Bedroom', images: propertyData.images.guestBedroom }
   };
 
   const openLightbox = (image, index) => {
-    setSelectedImage({ ...image, index, gallery: activeTab });
+    setSelectedImage({ src: image, index, gallery: activeTab });
   };
 
   const closeLightbox = () => {
@@ -37,7 +34,7 @@ const PhotoGallery = () => {
     if (newIndex >= currentGallery.length) newIndex = 0;
     
     setSelectedImage({
-      ...currentGallery[newIndex],
+      src: currentGallery[newIndex],
       index: newIndex,
       gallery: selectedImage.gallery
     });
@@ -89,18 +86,13 @@ const PhotoGallery = () => {
                     >
                       <CardContent className="p-0 relative aspect-[4/3]">
                         <img 
-                          src={image.src} 
-                          alt={image.caption || `${gallery.title} ${index + 1}`}
+                          src={image} 
+                          alt={`${gallery.title} ${index + 1}`}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors duration-300 flex items-center justify-center">
                           <ZoomIn className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" size={32} />
                         </div>
-                        {image.caption && (
-                          <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/80 to-transparent px-4 pt-8 pb-3">
-                            <p className="text-white text-sm font-medium">{image.caption}</p>
-                          </div>
-                        )}
                       </CardContent>
                     </Card>
                   ))}
@@ -147,16 +139,11 @@ const PhotoGallery = () => {
             <ChevronRight size={48} />
           </Button>
 
-          <figure className="flex flex-col items-center max-w-full max-h-full">
-            <img 
-              src={selectedImage.src} 
-              alt={selectedImage.caption || 'Full size view'}
-              className="max-w-full max-h-[85vh] object-contain"
-            />
-            {selectedImage.caption && (
-              <figcaption className="text-white text-base mt-3 text-center">{selectedImage.caption}</figcaption>
-            )}
-          </figure>
+          <img 
+            src={selectedImage.src} 
+            alt="Full size view"
+            className="max-w-full max-h-full object-contain"
+          />
         </div>
       )}
     </section>
