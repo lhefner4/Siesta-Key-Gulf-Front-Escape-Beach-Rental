@@ -190,9 +190,10 @@ export const propertyData = {
     ],
 
     guestBedroom: [
-      `${p}/images/guest-bedroom/guest-bedroom-1.jpg`,
-      `${p}/images/guest-bedroom/guest-bedroom-2.jpg`,
-      `${p}/images/guest-bedroom/guest-bedroom-3.jpg`,
+      { src: `${p}/images/guest-bedroom/guest-bedroom-1.jpg`, caption: 'Guest bedroom with two beds and coastal décor' },
+      { src: `${p}/images/guest-bedroom/guest-bedroom-2.jpg`, caption: 'Guest bathroom with glass walk-in shower' },
+      { src: `${p}/images/guest-bedroom/guest-bedroom-3.jpg`, caption: 'Guest bedroom beds with garden window view' },
+      { src: `${p}/images/guest-bedroom/guest-bedroom-4.jpg`, caption: 'Guest bedroom dresser, mirror and TV' },
     ]
   },
 
