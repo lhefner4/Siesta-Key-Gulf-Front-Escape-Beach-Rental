@@ -175,6 +175,7 @@ export const propertyData = {
       `${p}/images/bedrooms/bedroom-6.jpg`,
       `${p}/images/bedrooms/bedroom-7.jpg`,
       `${p}/images/bedrooms/bedroom-8.jpg`,
+      `${p}/images/bedrooms/bedroom-9.jpg`,
     ],
 
     kitchen: [
