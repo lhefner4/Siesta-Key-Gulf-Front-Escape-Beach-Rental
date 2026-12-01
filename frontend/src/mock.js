@@ -193,6 +193,9 @@ export const propertyData = {
       `${p}/images/guest-bedroom/guest-bedroom-1.jpg`,
       `${p}/images/guest-bedroom/guest-bedroom-2.jpg`,
       `${p}/images/guest-bedroom/guest-bedroom-3.jpg`,
+      `${p}/images/guest-bedroom/guest-bedroom-4.jpg`,
+      `${p}/images/guest-bedroom/guest-bedroom-5.jpg`,
+      `${p}/images/guest-bedroom/guest-bedroom-6.jpg`,
     ]
   },
 
